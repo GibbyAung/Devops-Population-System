@@ -438,16 +438,7 @@ public class Main {
                 }
 
                 String region = args[1];
-
-                int n;
-
-                try {
-                    n = Integer.parseInt(args[2]);
-                } catch (NumberFormatException exception) {
-                    throw new IllegalArgumentException(
-                            "N must be a positive whole number."
-                    );
-                }
+                int n = parsePositiveInteger(args[2]);
 
                 List<CapitalCity> capitalCities =
                         capitalCityService.generateTopRegionReport(

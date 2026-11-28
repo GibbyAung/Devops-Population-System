@@ -26,7 +26,7 @@ Show `.github/workflows/main.yaml` and a successful PR run. It runs Maven verifi
 
 ### 4. Deployment (1 minute)
 
-Show the dependency-inclusive JAR, `Dockerfile`, and `docker-compose.yaml`. Rehearse `mvn clean package`, `docker compose up -d --wait mysql`, `docker compose build app`, and `docker compose run --rm app city-total-population "London"`.
+Show the dependency-inclusive JAR, `Dockerfile`, and `docker-compose.yaml`. Rehearse `mvn clean package`, `docker compose up -d --wait mysql`, `docker compose build app`, and `docker compose run --rm app language-population`.
 
 ### 5. Bug reporting (1 minute)
 
@@ -34,7 +34,7 @@ Open GitHub Issues → **New issue** → **Bug report**. Show reproduction steps
 
 ### 6. Badges and requirements (2 minutes)
 
-Show master build, develop build, coverage, latest release, and license badges in the root README. Explain that the coverage SVG is generated from the JaCoCo CSV report and committed on active branches after CI passes; the release badge reflects GitHub Releases. Show the requirement table: **31/32 (96.875%) implemented**, with evidence for Requirements 1-31. Requirement 32 (language populations) remains explicitly unmet. The Sprint 5 release is `v0.5.0`.
+Show master build, develop build, coverage, latest release, and license badges in the root README. Explain that the coverage SVG is generated from the JaCoCo CSV report and committed on active branches after CI passes; the release badge reflects GitHub Releases. Show the `v0.6.0` requirement table: **32/32 (100%) implemented**, with screenshot evidence for all 32 requirements. Distinguish implementation from formal screenshot review.
 
 ### 7. GitHub/Kanban quality (1 minute)
 
@@ -55,7 +55,6 @@ Show a requirement issue linked to its use case, implementation PR, test/evidenc
 
 ## Current Verification Notes
 
-- The capital/population integration baseline is 94 passing unit tests.
-- The preparation machine had no running Docker daemon, so MySQL integration tests and Compose smoke checks have not been run locally. Require a green GitHub Actions run before presenting them as passed.
+- Requirement 32 CI passed 95 unit tests, six MySQL integration tests, and Compose smoke checks. Show the final `master` CI run during the review.
 - Sprint 5 screenshot review remains pending in `evidence/README.md` until integrated screenshots have been checked.
-- Sprint 5 code was merged to `master` by PR #60 (commit `9d9f2a4`); create the `v0.5.0` tag on the approved master commit containing the finalized release metadata.
+- Requirement 32 was integrated in PR #63. Tag and publish `v0.6.0` only after the release PR merges and its post-merge `master` CI passes.

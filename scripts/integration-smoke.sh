@@ -42,6 +42,9 @@ expect_failure_with() {
 
 run_and_expect "Tokyo" capital-world
 run_and_expect "Capital cities in continent: Asia" capital-continent Asia
+run_and_expect "Top 3 capital cities in region: Southeast Asia" capital-top-region "Southeast Asia" 3
+expect_failure_with "N must be a positive whole number." capital-top-region "Southeast Asia" abc
+expect_failure_with "N must be a positive whole number." capital-top-region "Southeast Asia" 0
 run_and_expect "Population breakdown by country" country-population
 run_and_expect "World total population" world-population
 run_and_expect "Population breakdown by continent" continent-population

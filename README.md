@@ -12,16 +12,16 @@ This Java application generates population reports from the MySQL `world` databa
 
 ## Current Status
 
-**31 of 32 requirements have been implemented (96.875%).**
+**32 of 32 requirements have been implemented (100%).**
 
 - Requirements 1-6: country reports and Top-N country reports.
 - Requirements 7-16: city reports for the world, continent, region, country, and district, including every required Top-N city variant.
 - Requirements 17-22: capital-city reports for the world, continent, and region, including the required Top-N variants.
 - Requirements 23-25: population breakdowns by continent, region, and country.
 - Requirements 26-31: world, continent, region, country, district, and city population totals.
-- Requirement 32 (language populations) remains unimplemented.
+- Requirement 32: estimated speakers of Chinese, English, Hindi, Spanish, and Arabic and their shares of the world population.
 
-The `v0.5.0` release includes Requirements 1-31. Requirement 32 (language populations) remains unimplemented.
+The `v0.6.0` release includes Requirements 1–32.
 
 ## Technology
 
@@ -61,7 +61,7 @@ After changing Java code, repeat both `mvn clean package` and `docker compose bu
 
 ## Run Reports
 
-The complete command reference for Requirements 1-31, validation checks, regression checks, and shutdown instructions is in [`docs/REPORT_COMMANDS.md`](docs/REPORT_COMMANDS.md).
+The complete command reference for Requirements 1–32, validation checks, regression checks, and shutdown instructions is in [`docs/REPORT_COMMANDS.md`](docs/REPORT_COMMANDS.md).
 
 ## Required Report Columns
 
@@ -127,7 +127,7 @@ The release badge identifies the latest published version; it does not imply tha
 
 ## Requirement Evidence
 
-The following table reports the integrated development state of this branch, not only the latest published release. Requirements 1-31 have implementation and screenshot evidence; Requirement 32 remains unimplemented. Requirements with long output use a second image to show the final row count and total population.
+All 32 requirements have implementation and screenshot evidence. Requirements with long output may use a second image to show the final row count and total population. Human screenshot review status is recorded in the [evidence register](evidence/README.md).
 
 | ID | Name | Met | Screenshot |
 |---:|---|:---:|---|
@@ -162,7 +162,7 @@ The following table reports the integrated development state of this branch, not
 | 29 | Population of a country | Yes | ![Requirement 29](evidence/requirements/requirement-29.png) |
 | 30 | Population of a district | Yes | ![Requirement 30](evidence/requirements/requirement-30.png) |
 | 31 | Population of a city | Yes | ![Requirement 31](evidence/requirements/requirement-31.png) |
-| 32 | Five language populations and world percentages | No | |
+| 32 | Five language populations and world percentages | Yes | ![Requirement 32](evidence/requirements/requirement-32.png) |
 
 Detailed evidence rules and the verification register are in [`evidence/README.md`](evidence/README.md).
 

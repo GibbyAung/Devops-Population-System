@@ -5,24 +5,20 @@ This folder records application-output evidence for the requirements reported as
 ## Current Verification State
 
 ```text
-Verification date: 13 November 2026
-Application merge commit: PR #60, `9d9f2a4` (v0.5.0 code)
-Release scope: Requirements 1-31; Requirement 32 remains unimplemented
-Sprint 5: Requirements 23-31 included with screenshots
-GitHub Actions run 43366357040: PASS - unit and MySQL integration tests, Docker build, Compose run, and report smoke tests
-JaCoCo from release CI: 64.2% instruction coverage; 49.6% branch coverage badge (badge truncates to one decimal)
-Local Docker verification: Not available; MySQL and Compose checks passed in GitHub Actions
+Release scope: v0.6.0 includes Requirements 1–32
+Requirement 32: PR #63 merged into develop at 540927b; report screenshot captured
+GitHub Actions develop run 46171814190: PASS — Maven, MySQL, Docker, smoke tests, and badge generation
 Product Owner: Saw Zwel Myat Tow
 Scrum Master: Win Myat Aung
 ```
 
-The released evidence for Requirements 1-22 remains reviewed. Sprint 5 screenshots for Requirements 23-31 are in this integrated release candidate and the corresponding application commands passed CI. A formal human evidence-register review remains pending; do not substitute CI success for Product Owner/peer review. Requirements 7-11 use separate `-total` images because their complete reports are too long to show the heading, leading rows, and total in one readable screenshot.
+Human review of the screenshots for all 32 requirements is complete, as confirmed by the coursework team. This review is separate from CI verification. Requirements 7–11 use separate `-total` images because their complete reports are too long to show the heading, leading rows, and total in one readable screenshot.
 
 ## Evidence Rules
 
 Every requirement marked `Yes` in the root README must have an application-output image showing:
 
-1. The report command or selected input.
+1. The report command or selected input where applicable. For Requirement 32, the team accepted the output-only image, and the command is listed in the [report command reference](../docs/REPORT_COMMANDS.md#requirement-32).
 2. The report title.
 3. Every required output column.
 4. Enough leading rows to demonstrate descending population order.
@@ -126,20 +122,20 @@ Change a row to `Verified` only after a teammate has opened the image and checke
 | 20 | `requirements/requirement-20.png` | N | Three capital columns | N rows + descending population + total | Verified | Saw Zwel Myat Tow |
 | 21 | `requirements/requirement-21.png` | Continent + N | Three capital columns | Filter + N + descending population + total | Verified | Saw Zwel Myat Tow |
 | 22 | `requirements/requirement-22.png` | Region + N | Three capital columns | Filter + N + descending population + total | Verified | Saw Zwel Myat Tow |
-| 23 | `requirements/requirement-23.png` | Continent | Totals and percentages | Calculations checked | CI passed; human screenshot review pending | |
-| 24 | `requirements/requirement-24.png` | Region | Totals and percentages | Calculations checked | CI passed; human screenshot review pending | |
-| 25 | `requirements/requirement-25.png` | Country | Totals and percentages | Calculations checked | CI passed; human screenshot review pending | |
-| 26 | `requirements/requirement-26.png` | World | Population | Total checked | CI passed; human screenshot review pending | |
-| 27 | `requirements/requirement-27.png` | Continent | Population | Total checked | CI passed; human screenshot review pending | |
-| 28 | `requirements/requirement-28.png` | Region | Population | Total checked | CI passed; human screenshot review pending | |
-| 29 | `requirements/requirement-29.png` | Country | Population | Total checked | CI passed; human screenshot review pending | |
-| 30 | `requirements/requirement-30.png` | District | Population | Total checked | CI passed; human screenshot review pending | |
-| 31 | `requirements/requirement-31.png` | City | Population | Total checked | CI passed; human screenshot review pending | |
-| 32 | `requirements/requirement-32.png` | Five languages | Language, speakers, percentage | Descending count + calculations | Not implemented | |
+| 23 | `requirements/requirement-23.png` | Continent | Totals and percentages | Calculations checked | CI passed; human reviewed | |
+| 24 | `requirements/requirement-24.png` | Region | Totals and percentages | Calculations checked | CI passed; human reviewed | |
+| 25 | `requirements/requirement-25.png` | Country | Totals and percentages | Calculations checked | CI passed; human reviewed (partial view of long report) | |
+| 26 | `requirements/requirement-26.png` | World | Population | Total checked | CI passed; human reviewed | |
+| 27 | `requirements/requirement-27.png` | Continent | Population | Total checked | CI passed; human reviewed | |
+| 28 | `requirements/requirement-28.png` | Region | Population | Total checked | CI passed; human reviewed | |
+| 29 | `requirements/requirement-29.png` | Country | Population | Total checked | CI passed; human reviewed | |
+| 30 | `requirements/requirement-30.png` | District | Population | Total checked | CI passed; human reviewed | |
+| 31 | `requirements/requirement-31.png` | City | Population | Total checked | CI passed; human reviewed | |
+| 32 | [`requirements/requirement-32.png`](requirements/requirement-32.png) | `language-population` | Language, speakers, percentage | Descending count + calculations | CI passed; human reviewed; all five rows visible, command documented separately | |
 
 ## Evidence Review Outcome
 
-Product Owner Saw Zwel Myat Tow reviewed and verified the evidence for Requirements 1-22. Requirements 23-31 have acceptance recorded in their GitHub issues; complete an integrated-branch screenshot review and update their register rows before claiming evidence review complete. Link evidence commits on the relevant Zube cards.
+Product Owner Saw Zwel Myat Tow reviewed and verified the evidence for Requirements 1–22. Requirements 23–31 have acceptance recorded in their GitHub issues. The coursework team confirmed human screenshot review for Requirements 23–32. Link evidence commits on the relevant Zube cards.
 
 Use this image format in the root README:
 

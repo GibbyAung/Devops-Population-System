@@ -1,6 +1,6 @@
 # Population Report Command Reference
 
-This document contains application commands for Requirements 1-31 included in release `v0.5.0`. Requirement 32 (language populations) is not implemented.
+This document contains application commands for Requirements 1–32 included in `v0.6.0`.
 
 Run every command from the repository root, where `pom.xml` and `docker-compose.yaml` are located.
 
@@ -149,6 +149,14 @@ docker compose run --rm app district-total-population California
 # Requirement 31: total population of a city
 docker compose run --rm app city-total-population "Yangon"
 ```
+
+### Requirement 32
+
+```shell
+docker compose run --rm app language-population
+```
+
+The report shows estimated speaker counts and shares of world population for Chinese, English, Hindi, Spanish, and Arabic, ordered by descending speaker count.
 
 ## Controlled Checks
 

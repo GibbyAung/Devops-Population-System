@@ -56,5 +56,5 @@ Show a requirement issue linked to its use case, implementation PR, test/evidenc
 ## Current Verification Notes
 
 - Requirement 32 CI passed 95 unit tests, six MySQL integration tests, and Compose smoke checks. Show the final `master` CI run during the review.
-- Sprint 5 screenshot review remains pending in `evidence/README.md` until integrated screenshots have been checked.
+- Human screenshot review is recorded for all 32 requirements in `evidence/README.md`. Requirement 32 shows all five result rows; its command is documented separately.
 - Requirement 32 was integrated in PR #63. Tag and publish `v0.6.0` only after the release PR merges and its post-merge `master` CI passes.

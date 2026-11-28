@@ -1,5 +1,7 @@
 package org.napier.com.report;
 
+import org.napier.com.model.LanguagePopulation;
+
 import org.napier.com.model.Country;
 import org.napier.com.model.City;
 import org.napier.com.model.CapitalCity;
@@ -500,6 +502,28 @@ public class ReportFormatter {
                 value,
                 percent
         );
+    }
+
+    /** Prints the global language estimates in the order supplied by the query. */
+    public void printLanguagePopulations(List<LanguagePopulation> populations) {
+        String[] headings = {"Language", "Total Speakers",
+                "Percentage of World Population"};
+        List<String[]> rows = populations.stream()
+                .map(population -> new String[]{
+                        population.language(),
+                        formatPopulation(population.totalSpeakers()),
+                        String.format(Locale.US, "%.2f%%",
+                                population.worldPercentage())
+                })
+                .toList();
+        int[] widths = calculatePopulationBreakdownColumnWidths(headings, rows);
+
+        System.out.println("Global language speakers");
+        System.out.println(formatPopulationBreakdownRow(headings, widths));
+        for (String[] row : rows) {
+            System.out.println(formatPopulationBreakdownRow(row, widths));
+        }
+        System.out.println("Estimates from the world dataset; zero may indicate missing data.");
     }
 
     /**

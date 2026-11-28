@@ -2,6 +2,7 @@ package org.napier.com.report;
 
 import org.junit.jupiter.api.Test;
 import org.napier.com.model.Country;
+import org.napier.com.model.LanguagePopulation;
 import org.napier.com.model.CapitalCity;
 import org.napier.com.model.PopulationBreakdown;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -10,6 +11,7 @@ import org.napier.com.model.PopulationTotal;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
@@ -20,6 +22,29 @@ import org.napier.com.model.PopulationTotal;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ReportFormatterTest {
+
+    @Test
+    void printsLanguageEstimatesWithSeparateCountAndPercentageColumns() {
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream original = System.out;
+
+        try (PrintStream captured = new PrintStream(
+                output, true, StandardCharsets.UTF_8)) {
+            System.setOut(captured);
+            new ReportFormatter().printLanguagePopulations(List.of(
+                    new LanguagePopulation("Chinese", 1_234_567, new BigDecimal("20.5")),
+                    new LanguagePopulation("Arabic", 0, BigDecimal.ZERO)
+            ));
+        } finally {
+            System.setOut(original);
+        }
+
+        String text = output.toString(StandardCharsets.UTF_8);
+        assertTrue(text.contains("Percentage of World Population"));
+        assertTrue(text.matches("(?s).*\\| Chinese\\s+\\|\\s+1,234,567 \\|\\s+20\\.50% \\|.*"));
+        assertTrue(text.matches("(?s).*\\| Arabic\\s+\\|\\s+0 \\|\\s+0\\.00% \\|.*"));
+        assertTrue(text.contains("zero may indicate missing data"));
+    }
 
     @Test
     void printsRequiredHeadingsAndCountry() {

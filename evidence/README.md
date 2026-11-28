@@ -5,13 +5,9 @@ This folder records application-output evidence for the requirements reported as
 ## Current Verification State
 
 ```text
-Verification date: 13 November 2026
-Application merge commit: PR #60, `9d9f2a4` (v0.5.0 code)
-Release scope: Requirements 1-31; Requirement 32 remains unimplemented
-Sprint 5: Requirements 23-31 included with screenshots
-GitHub Actions run 43366357040: PASS - unit and MySQL integration tests, Docker build, Compose run, and report smoke tests
-JaCoCo from release CI: 64.2% instruction coverage; 49.6% branch coverage badge (badge truncates to one decimal)
-Local Docker verification: Not available; MySQL and Compose checks passed in GitHub Actions
+Release scope: v0.6.0 includes Requirements 1–32
+Requirement 32: PR #63 merged into develop at 540927b; report screenshot captured
+GitHub Actions develop run 46171814190: PASS — Maven, MySQL, Docker, smoke tests, and badge generation
 Product Owner: Saw Zwel Myat Tow
 Scrum Master: Win Myat Aung
 ```
@@ -135,7 +131,7 @@ Change a row to `Verified` only after a teammate has opened the image and checke
 | 29 | `requirements/requirement-29.png` | Country | Population | Total checked | CI passed; human screenshot review pending | |
 | 30 | `requirements/requirement-30.png` | District | Population | Total checked | CI passed; human screenshot review pending | |
 | 31 | `requirements/requirement-31.png` | City | Population | Total checked | CI passed; human screenshot review pending | |
-| 32 | `requirements/requirement-32.png` | Five languages | Language, speakers, percentage | Descending count + calculations | Not implemented | |
+| 32 | [`requirements/requirement-32.png`](requirements/requirement-32.png) | `language-population` | Language, speakers, percentage | Descending count + calculations | CI passed; all five rows shown; command not visible in screenshot; human sign-off not recorded | |
 
 ## Evidence Review Outcome
 

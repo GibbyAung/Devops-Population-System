@@ -51,5 +51,7 @@ run_and_expect "United Kingdom" country-total-population "United Kingdom"
 run_and_expect "District" district-total-population California
 run_and_expect "London" city-total-population London
 expect_failure_with "Unknown city" city-total-population "No Such City"
+run_and_expect "Global language speakers" language-population
+expect_failure_with "Usage: language-population" language-population extra
 
 printf 'All MySQL report integration smoke tests passed.\n'

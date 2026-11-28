@@ -9,7 +9,9 @@ import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
@@ -68,7 +70,35 @@ class MainCommandIT {
                 "California");
     }
 
+    @Test
+    void languageReportUsesWorldDenominatorAndOrdersSpeakerEstimates()
+            throws Exception {
+        List<String> rows = runReport(new String[]{"language-population"})
+                .lines()
+                .filter(line -> line.startsWith("|"))
+                .map(line -> line.trim().replaceAll("\\s*\\|\\s*", "|"))
+                .toList();
+
+        // Expected values calculated independently from the checked-in fixture.
+        assertEquals(List.of(
+                "|Language|Total Speakers|Percentage of World Population|",
+                "|Chinese|1,191,843,539|19.61%|",
+                "|Hindi|405,633,070|6.67%|",
+                "|Spanish|355,029,462|5.84%|",
+                "|English|347,077,867|5.71%|",
+                "|Arabic|233,839,239|3.85%|"
+        ), rows);
+    }
+
     private void assertReport(String[] arguments, String expectedText)
+            throws Exception {
+        assertTrue(
+                runReport(arguments).contains(expectedText),
+                "Expected command output to contain: " + expectedText
+        );
+    }
+
+    private String runReport(String[] arguments)
             throws Exception {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         PrintStream original = System.out;
@@ -83,10 +113,7 @@ class MainCommandIT {
             System.setOut(original);
         }
 
-        assertTrue(
-                bytes.toString(StandardCharsets.UTF_8).contains(expectedText),
-                "Expected command output to contain: " + expectedText
-        );
+        return bytes.toString(StandardCharsets.UTF_8);
     }
 
     private static String valueOrDefault(String key, String defaultValue) {

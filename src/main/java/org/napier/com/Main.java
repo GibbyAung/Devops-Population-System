@@ -4,6 +4,7 @@ import org.napier.com.database.DatabaseConnection;
 import org.napier.com.model.Country;
 import org.napier.com.report.ReportFormatter;
 import org.napier.com.repository.CountryRepository;
+import org.napier.com.repository.LanguagePopulationRepository;
 import org.napier.com.service.CountryReportService;
 import org.napier.com.model.City;
 import org.napier.com.repository.CityRepository;
@@ -56,6 +57,14 @@ public class Main {
      */
     public static void main(String[] args) {
 
+        boolean languageReport = args.length > 0
+                && args[0].equalsIgnoreCase("language-population");
+        if (languageReport && args.length != 1) {
+            System.err.println("Usage: language-population");
+            System.exit(1);
+            return;
+        }
+
         DatabaseConnection database = new DatabaseConnection();
         database.connect();
 
@@ -76,6 +85,14 @@ public class Main {
 
             ReportFormatter formatter =
                     new ReportFormatter();
+
+            if (languageReport) {
+                formatter.printLanguagePopulations(
+                        new LanguagePopulationRepository()
+                                .findLanguagePopulations(database.getConnection())
+                );
+                return;
+            }
 
             CityReportService cityService =
                     new CityReportService(new CityRepository());

@@ -30,7 +30,7 @@ Show the dependency-inclusive JAR, `Dockerfile`, and `docker-compose.yaml`. Rehe
 
 ### 5. Bug reporting (1 minute)
 
-Open GitHub Issues → **New issue** → **Bug report**. Show reproduction steps, expected/actual behavior, environment, safe-log guidance, and automatic `bug` label. Preview the form; do not create a fake production bug.
+Open the **Bug report** form to show the required fields and automatic `bug` label. Then show [issue #69](https://github.com/GibbyAung/Devops-Population-System/issues/69) and [fix PR #70](https://github.com/GibbyAung/Devops-Population-System/pull/70) as a real example.
 
 ### 6. Badges and requirements (2 minutes)
 
@@ -38,7 +38,7 @@ Show master build, develop build, coverage, latest release, and license badges i
 
 ### 7. GitHub/Kanban quality (1 minute)
 
-Show a requirement issue linked to its use case, implementation PR, test/evidence, and Product Owner acceptance. Explain the feature → `develop` → release → `master` flow.
+Open the Zube Sprint 6 board and show the completed Requirement 32 card. Use the [Sprint and Kanban evidence in the README](../README.md#sprint-and-kanban-evidence) to walk through the closed issue, implementation PR, CI run, screenshot, Product Owner acceptance, and release to `master`. Show the board itself: a closed GitHub issue does not show the card's sprint or board status.
 
 ## Rubric Evidence Map
 
@@ -51,10 +51,10 @@ Show a requirement issue linked to its use case, implementation PR, test/evidenc
 | Bug reporting | `.github/ISSUE_TEMPLATE/bug_report.yml`, GitHub `bug` label |
 | Five badges | Root `README.md`; coverage badge generated on `develop`, release, and master pushes |
 | Requirements met | Root README table and `evidence/README.md` review register |
-| Kanban and commits | GitHub Issues/PR links and Zube sprint board |
+| Kanban and commits | Zube Sprint 6 board and the [Requirement 32 delivery trail](../README.md#sprint-and-kanban-evidence) |
 
 ## Current Verification Notes
 
-- Requirement 32 CI passed 95 unit tests, six MySQL integration tests, and Compose smoke checks. Show the final `master` CI run during the review.
+- The [verified `master` CI run](https://github.com/GibbyAung/Devops-Population-System/actions/runs/46177613411) passed 95 unit tests, six MySQL integration tests, and Compose smoke checks. Show the latest successful `master` run during the review.
 - Human screenshot review is recorded for all 32 requirements in `evidence/README.md`. Requirement 32 shows all five result rows; its command is documented separately.
-- Requirement 32 was integrated in PR #63. Tag and publish `v0.6.0` only after the release PR merges and its post-merge `master` CI passes.
+- Requirement 32 was integrated in PR #63, accepted by the Product Owner in issue #38, and shipped in [`v0.6.0`](https://github.com/GibbyAung/Devops-Population-System/releases/tag/v0.6.0).

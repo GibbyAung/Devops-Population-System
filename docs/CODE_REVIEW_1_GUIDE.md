@@ -34,7 +34,7 @@ Requirements 1-22 are included in `v0.4.1` on `master`. Requirements 23-32 are n
 6. Show the Product Backlog and its priority order in Zube.
 7. Show completed and active Sprint boards, story points, owners, and card states.
 8. Show the agreed [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md) and Definition of Done.
-9. Show the country, city, and capital-city use cases and their traceability to requirements.
+9. Show the [country](../use-cases/UC1-CountryReports.md), [city](../use-cases/UC2-CityReports.md), and [capital-city](../use-cases/UC3-CapitalCityReports.md) use cases and how they map to Requirements 1–22.
 10. Open the [`use-case-diagram.drawio.svg`](../use-cases/use-case-diagram.drawio.svg).
 11. Show useful class and function comments in the Java source.
 12. Open [`.github/workflows/main.yaml`](../.github/workflows/main.yaml) and a successful workflow run.

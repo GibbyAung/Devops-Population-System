@@ -89,11 +89,11 @@ jobs:
         run: bash scripts/integration-smoke.sh
 
       - name: Save tested release JAR
-        if: steps.release-tag.outputs.ref != ''
+        if: steps.release-tag.outputs.ref != '' || (github.event_name == 'push' && github.ref == 'refs/heads/master')
         uses: actions/upload-artifact@v7
         with:
           name: tested-release-jar
-          path: target/devops-population-report-${{ steps.release-tag.outputs.version }}-jar-with-dependencies.jar
+          path: target/devops-population-report-${{ steps.release-tag.outputs.version || '*' }}-jar-with-dependencies.jar
           if-no-files-found: error
 
       - name: Show application logs
@@ -105,7 +105,10 @@ jobs:
         run: docker compose down -v
 
   publish-release-jar:
-    if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+    if: >-
+      github.event_name == 'release' ||
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/master')
     needs: build-and-test
     runs-on: ubuntu-latest
     permissions:
@@ -118,6 +121,7 @@ jobs:
           path: release-assets
 
       - name: Attach JAR to published release
+        if: github.event_name != 'push'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -125,6 +129,34 @@ jobs:
         run: |
           gh release view "$RELEASE_TAG" --json isDraft --jq '.isDraft' | grep -qx false
           gh release upload "$RELEASE_TAG" "release-assets/devops-population-report-${RELEASE_TAG#v}-jar-with-dependencies.jar"
+
+      - name: Publish tested master build
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          jars=(release-assets/*-jar-with-dependencies.jar)
+          if [[ ${#jars[@]} -ne 1 || ! -s "${jars[0]}" ]]; then
+            echo "::error::Expected exactly one non-empty tested release JAR."
+            exit 1
+          fi
+
+          jar=${jars[0]}
+          tag="build-$GITHUB_SHA"
+          if is_draft=$(gh release view "$tag" --json isDraft --jq '.isDraft'); then
+            if [[ "$is_draft" == true ]]; then
+              gh release upload "$tag" "$jar" --clobber
+              gh release edit "$tag" --draft=false --latest=false
+            else
+              gh release view "$tag" --json assets --jq '.assets[] | select(.state == "uploaded") | .name' |
+                grep -Fx -- "${jar##*/}"
+            fi
+          else
+            gh release create "$tag" "$jar" --target "$GITHUB_SHA" \
+              --title "Master build ${GITHUB_SHA:0:7}" --latest=false \
+              --notes "Built and tested in $GITHUB_SERVER_URL/$GH_REPO/actions/runs/$GITHUB_RUN_ID."
+          fi
 
   update-coverage-badges:
     if: >-

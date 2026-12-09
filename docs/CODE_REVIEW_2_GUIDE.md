@@ -26,7 +26,7 @@ Show `.github/workflows/main.yaml` and a successful PR run. It runs Maven verifi
 
 ### 4. Deployment (1 minute)
 
-Show the dependency-inclusive JAR, `Dockerfile`, and `docker-compose.yaml`. Rehearse `mvn clean package`, `docker compose up -d --wait mysql`, `docker compose build app`, and `docker compose run --rm app language-population`.
+Open a `build-<commit SHA>` release. Show the downloadable JAR and follow the link in the release notes to the successful `master` run that published it. Use `docker compose run --rm app language-population` to demonstrate the report against MySQL.
 
 ### 5. Bug reporting (1 minute)
 
@@ -47,7 +47,7 @@ Open the Zube Sprint 6 board and show the completed Requirement 32 card. Use the
 | Unit tests and coverage | `src/test/java/`, `pom.xml`, `target/site/jacoco/`, CI artifact, master coverage badge |
 | Integration tests | `WorldDatabaseRepositoryIT.java`, `MainCommandIT.java`, Failsafe profile, `scripts/integration-smoke.sh`, CI run |
 | CI | `.github/workflows/main.yaml`, successful pull-request Actions run |
-| Deployment | `Dockerfile`, `docker-compose.yaml`, successful MySQL-backed smoke run |
+| Deployment | Automatic `master` build release with a downloadable JAR and a link to the publishing workflow run |
 | Bug reporting | `.github/ISSUE_TEMPLATE/bug_report.yml`, GitHub `bug` label |
 | Five badges | Root `README.md`; coverage badge generated on `develop`, release, and master pushes |
 | Requirements met | Root README table and `evidence/README.md` review register |

@@ -4,8 +4,6 @@ services:
   mysql:
     image: mysql:8.4
 
-    container_name: devops-mysql
-
     environment:
       MYSQL_ROOT_PASSWORD: rootpassword
       MYSQL_DATABASE: world
@@ -13,7 +11,7 @@ services:
       MYSQL_PASSWORD: devopspassword
 
     ports:
-      - "3306:3306"
+      - "${MYSQL_HOST_PORT:-3306}:3306"
 
     volumes:
       - mysql-data:/var/lib/mysql
@@ -29,8 +27,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-
-    container_name: devops-population-app
 
     depends_on:
       mysql:

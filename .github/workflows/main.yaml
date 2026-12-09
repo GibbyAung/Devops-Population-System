@@ -8,6 +8,7 @@ on:
       - 'release/**'
   pull_request:
     branches:
+      - master
       - develop
   release:
     types: [published]
@@ -41,7 +42,7 @@ jobs:
           echo "version=${RELEASE_TAG#v}" >> "$GITHUB_OUTPUT"
 
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ steps.release-tag.outputs.ref || github.sha }}
           fetch-depth: ${{ steps.release-tag.outputs.ref != '' && '0' || '1' }}
@@ -52,7 +53,7 @@ jobs:
         run: git merge-base --is-ancestor HEAD origin/master
 
       - name: Set up Java JDK
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           java-version: '25'
           distribution: 'temurin'
@@ -72,7 +73,7 @@ jobs:
 
       - name: Upload JaCoCo report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: jacoco-report
           path: target/site/jacoco/
@@ -89,7 +90,7 @@ jobs:
 
       - name: Save tested release JAR
         if: steps.release-tag.outputs.ref != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tested-release-jar
           path: target/devops-population-report-${{ steps.release-tag.outputs.version }}-jar-with-dependencies.jar
@@ -111,7 +112,7 @@ jobs:
       contents: write
     steps:
       - name: Download tested release JAR
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: tested-release-jar
           path: release-assets
@@ -136,21 +137,21 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Checkout master
-        uses: actions/checkout@v4
+      - name: Checkout triggering commit
+        uses: actions/checkout@v7
 
       - name: Download JaCoCo report
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: jacoco-report
           path: target/site/jacoco/
 
-      - name: Generate master coverage badges
+      - name: Generate coverage badges
         uses: cicirello/jacoco-badge-generator@v2
         with:
           generate-branches-badge: true
 
-      - name: Commit updated master coverage badges
-        uses: stefanzweifel/git-auto-commit-action@v6
+      - name: Commit updated coverage badges
+        uses: stefanzweifel/git-auto-commit-action@v7.2.1
         with:
           commit_message: "Update JaCoCo coverage badges"

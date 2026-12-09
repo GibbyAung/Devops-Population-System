@@ -146,8 +146,8 @@ docker compose run --rm app country-total-population "United Kingdom"
 # Requirement 30: total population of a district
 docker compose run --rm app district-total-population California
 
-# Requirement 31: total population of a city
-docker compose run --rm app city-total-population "Yangon"
+# Requirement 31: total population of a city (world dataset spelling)
+docker compose run --rm app city-total-population "Rangoon (Yangon)"
 ```
 
 ### Requirement 32

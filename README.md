@@ -102,7 +102,9 @@ The [GitHub Actions workflow](.github/workflows/main.yaml) verifies pull request
 3. Uploads the JaCoCo reports, builds the Docker image, and runs the application and report smoke tests with Docker Compose.
 4. Shows application logs and cleans up the Compose environment, even if a check fails.
 
-After successful verification, CI updates branch-specific coverage badges on qualifying pushes. The release workflow verifies the tagged commit before attaching the tested JAR to its GitHub release.
+After successful verification, CI updates branch-specific coverage badges on qualifying pushes.
+
+On each successful push to `master`, the workflow creates a [GitHub Release](https://github.com/GibbyAung/Devops-Population-System/releases) tagged `build-<commit SHA>` and attaches the JAR from that run. The release notes link to the run that built and tested the JAR. Numbered releases such as `v0.6.0` keep their own tags. When a numbered release is published, the workflow verifies the tagged commit before attaching its JAR.
 
 ## Project Documentation
 
